@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Hub | Rudra Pratap Singh Khatana</title>
+
+<style>
+:root{
+ --bg:#0b1020;--panel:#151d32;--panel2:#1c2841;
+ --text:#edf2ff;--muted:#a6b2cc;--primary:#6c8cff;
+ --border:#2b3854;--green:#36d399;
+}
+body.light{
+ --bg:#f3f6fc;--panel:#fff;--panel2:#eaf0fa;
+ --text:#17223a;--muted:#5e6b83;--primary:#345eea;
+ --border:#d8e0ef;--green:#087c58;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+
+/* PERSONAL HEADER */
+.brand-header{
+ text-align:center;
+ padding:22px 12px 18px;
+ background:var(--panel);
+ border-bottom:2px solid var(--primary);
+}
+.owner-name{
+ font-size:clamp(20px,4vw,32px);
+ font-weight:900;
+ letter-spacing:1.5px;
+ color:var(--primary);
+ text-transform:uppercase;
+ margin-bottom:12px;
+}
+.logo{
+ font-size:clamp(28px,5vw,40px);
+ font-weight:900;
+ color:var(--text);
+ letter-spacing:2px;
+}
+.logo span{color:var(--green)}
+.school-name{
+ font-size:clamp(13px,2.5vw,18px);
+ font-weight:bold;
+ margin-top:9px;
+ color:var(--muted);
+ letter-spacing:.5px;
+}
+.school-label{
+ font-size:11px;
+ color:var(--green);
+ font-weight:bold;
+ letter-spacing:2px;
+ margin-top:5px;
+}
+
+.header-actions{
+ display:flex;justify-content:flex-end;gap:9px;
+ padding:10px 5%;background:var(--panel);
+ border-bottom:1px solid var(--border);
+}
+.btn{
+ background:var(--primary);color:white;border:0;
+ border-radius:9px;padding:10px 15px;font-weight:bold;
+}
+.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+
+.layout{display:flex;min-height:calc(100vh - 150px)}
+aside{
+ width:245px;flex-shrink:0;background:var(--panel);
+ border-right:1px solid var(--border);
+ padding:18px 12px;height:calc(100vh - 150px);
+ position:sticky;top:0;overflow:auto;
+}
+.nav-title{color:var(--muted);font-size:11px;font-weight:bold;margin:18px 10px 8px}
+.nav{
+ display:block;width:100%;text-align:left;padding:11px 12px;
+ border:0;background:transparent;color:var(--text);
+ border-radius:8px;margin:3px 0;
+}
+.nav:hover,.nav.active{background:var(--panel2);color:var(--primary)}
+main{padding:25px;width:100%;max-width:1500px;margin:auto}
+.hero{
+ padding:38px;border-radius:18px;
+ background:linear-gradient(120deg,#172c5b,#263d79,#174e57);
+ color:white;margin-bottom:25px;
+}
+.hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 12px}
+.hero p{color:#dce5ff;max-width:650px;line-height:1.6}
+.searchbar{display:flex;gap:8px;max-width:600px;margin-top:20px}
+.searchbar input{background:white;color:#111}
+input,select,textarea{
+ width:100%;padding:12px;border-radius:8px;
+ border:1px solid var(--border);background:var(--panel);
+ color:var(--text);outline:none;
+}
+h2{font-size:23px;margin:26px 0 15px}
+h3{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:13px;padding:18px;transition:.2s;
+}
+.card:hover{transform:translateY(-3px);border-color:var(--primary)}
+.card .emoji{font-size:30px;margin-bottom:10px}
+.card p{color:var(--muted);font-size:14px;line-height:1.5}
+.card button{margin-top:8px}
+.card a{color:var(--primary);font-weight:bold}
+.tag{
+ display:inline-block;padding:5px 9px;border-radius:20px;
+ background:var(--panel2);color:var(--primary);font-size:11px;
+}
+.section{display:none}
+.section.active{display:block}
+.tool{
+ background:var(--panel);border:1px solid var(--border);
+ padding:20px;border-radius:12px;margin-bottom:15px;
+}
+.result{padding:12px;background:var(--panel2);border-radius:8px;margin-top:12px;overflow-wrap:anywhere}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1;min-width:130px}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--border)}
+th{color:var(--primary)}
+.small{font-size:12px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid var(--border)}
+@media(max-width:800px){
+ .layout{display:block}
+ aside{
+  width:100%;height:auto;position:relative;
+  display:flex;overflow-x:auto;gap:5px;padding:8px;
+ }
+ .nav-title{display:none}
+ .nav{white-space:nowrap;width:auto}
+ main{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- YOUR NAME AND SCHOOL -->
+<div class="brand-header">
+ <div class="owner-name">RUDRA PRATAP SINGH KHATANA</div>
+ <div class="logo">COMPUTER<span>HUB</span></div>
+ <div class="school-name">Saint Mary's Convent School, Dalelpura, Dausa</div>
+ <div class="school-label">EDUCATION • TECHNOLOGY • INNOVATION</div>
+</div>
+
+<div class="header-actions">
+ <button class="btn secondary" onclick="toggleTheme()">🌙 Theme</button>
+ <button class="btn" onclick="showPage('about')">About</button>
+</div>
+
+<div class="layout">
+<aside>
+ <div class="nav-title">MAIN MENU</div>
+ <button class="nav active" onclick="showPage('home',this)">🏠 Home</button>
+ <button class="nav" onclick="showPage('hardware',this)">🖥️ Hardware</button>
+ <button class="nav" onclick="showPage('pcbuilder',this)">🔧 PC Builder</button>
+ <button class="nav" onclick="showPage('compare',this)">⚖️ Compare</button>
+ <button class="nav" onclick="showPage('laptops',this)">💻 Laptops</button>
+
+ <div class="nav-title">COMPUTER LEARNING</div>
+ <button class="nav" onclick="showPage('windows',this)">🪟 Windows</button>
+ <button class="nav" onclick="showPage('linux',this)">🐧 Linux</button>
+ <button class="nav" onclick="showPage('coding',this)">👨‍💻 Coding</button>
+ <button class="nav" onclick="showPage('networking',this)">🌐 Networking</button>
+ <button class="nav" onclick="showPage('cyber',this)">🔐 Cybersecurity</button>
+
+ <div class="nav-title">TECHNOLOGY</div>
+ <button class="nav" onclick="showPage('software',this)">📦 Software</button>
+ <button class="nav" onclick="showPage('gaming',this)">🎮 Gaming</button>
+ <button class="nav" onclick="showPage('ai',this)">🤖 AI Tools</button>
+ <button class="nav" onclick="showPage('repair',this)">🛠️ Troubleshooting</button>
+ <button class="nav" onclick="showPage('dictionary',this)">📚 Dictionary</button>
+
+ <div class="nav-title">TOOLS</div>
+ <button class="nav" onclick="showPage('tools',this)">🧮 Computer Tools</button>
+ <button class="nav" onclick="showPage('commands',this)">⌨️ Commands</button>
+ <button class="nav" onclick="showPage('downloads',this)">⬇️ Downloads</button>
+ <button class="nav" onclick="showPage('contact',this)">✉️ Contact</button>
+</aside>
+
+<main>
+
+<section id="home" class="section active">
+ <div class="hero">
+  <h1>Welcome to Computer Hub</h1>
+  <p>Explore computer hardware, PC building, software, gaming, coding, AI, networking and technology in one place.</p>
+  <div class="searchbar">
+   <input id="searchInput" placeholder="Search computer topics..." onkeydown="if(event.key==='Enter')searchSite()">
+   <button class="btn" onclick="searchSite()">Search</button>
+  </div>
+ </div>
+ <h2>Explore Computer Hub</h2>
+ <div class="grid" id="homeCards"></div>
+ <h2>Popular Computer Topics</h2>
+ <div class="grid">
+  <div class="card"><div class="emoji">⚡</div><h3>What is CPU?</h3><p>Learn how the processor works.</p><button class="btn" onclick="showPage('hardware')">Explore</button></div>
+  <div class="card"><div class="emoji">🎮</div><h3>Gaming PC</h3><p>Understand gaming hardware and performance.</p><button class="btn" onclick="showPage('gaming')">Explore</button></div>
+  <div class="card"><div class="emoji">🐧</div><h3>Learn Linux</h3><p>Discover Linux commands and distributions.</p><button class="btn" onclick="showPage('linux')">Explore</button></div>
+  <div class="card"><div class="emoji">🔧</div><h3>Build a PC</h3><p>Choose components and calculate the budget.</p><button class="btn" onclick="showPage('pcbuilder')">Build Now</button></div>
+ </div>
+</section>
+
+<section id="hardware" class="section">
+ <h2>🖥️ Computer Hardware</h2>
+ <p class="small">Learn about the important parts of a computer.</p>
+ <div class="grid" id="hardwareCards"></div>
+</section>
+
+<section id="pcbuilder" class="section">
+ <h2>🔧 PC Builder & Budget Calculator</h2>
+ <p>Select computer parts and calculate the estimated cost in INR.</p>
+ <div class="tool">
+  <div class="row">
+   <div><label>Processor</label><select id="cpu"><option value="8000">Entry CPU - ₹8,000</option><option value="15000">Mid-range CPU - ₹15,000</option><option value="30000">High-end CPU - ₹30,000</option><option value="50000">Enthusiast CPU - ₹50,000</option></select></div>
+   <div><label>Graphics Card</label><select id="gpu"><option value="0">Integrated Graphics - ₹0</option><option value="15000">Entry GPU - ₹15,000</option><option value="30000">Mid-range GPU - ₹30,000</option><option value="60000">High-end GPU - ₹60,000</option></select></div>
+   <div><label>RAM</label><select id="ram"><option value="2000">8GB - ₹2,000</option><option value="4000">16GB - ₹4,000</option><option value="8000">32GB - ₹8,000</option><option value="16000">64GB - ₹16,000</option></select></div>
+  </div>
+  <div class="row" style="margin-top:15px">
+   <div><label>Storage</label><select id="storage"><option value="2000">256GB SSD - ₹2,000</option><option value="3500">512GB SSD - ₹3,500</option><option value="6000">1TB SSD - ₹6,000</option><option value="10000">2TB SSD - ₹10,000</option></select></div>
+   <div><label>Motherboard</label><select id="board"><option value="5000">Basic - ₹5,000</option><option value="9000">Mid-range - ₹9,000</option><option value="15000">High-end - ₹15,000</option></select></div>
+   <div><label>Power Supply</label><select id="psu"><option value="2500">450W - ₹2,500</option><option value="4000">650W - ₹4,000</option><option value="7000">850W - ₹7,000</option></select></div>
+  </div>
+  <div class="row" style="margin-top:15px">
+   <div><label>Cabinet</label><select id="case"><option value="2500">Basic - ₹2,500</option><option value="5000">Gaming - ₹5,000</option><option value="9000">Premium - ₹9,000</option></select></div>
+   <div><label>Monitor</label><select id="monitor"><option value="0">No monitor - ₹0</option><option value="6000">Basic - ₹6,000</option><option value="12000">Full HD - ₹12,000</option><option value="25000">High refresh rate - ₹25,000</option></select></div>
+  </div>
+  <button class="btn" style="margin-top:20px" onclick="calculatePC()">Calculate PC Price</button>
+  <div class="result" id="pcResult">Your estimated PC budget will appear here.</div>
+ </div>
+ <p class="small">Demo estimates only. Actual prices vary. Check component compatibility before buying.</p>
+</section>
+
+<section id="compare" class="section">
+ <h2>⚖️ Component Comparison Guide</h2>
+ <div class="tool">
+  <h3>CPU Comparison</h3>
+  <table><tr><th>Feature</th><th>Intel Core i5</th><th>AMD Ryzen 5</th></tr>
+   <tr><td>Category</td><td>Mid-range</td><td>Mid-range</td></tr>
+   <tr><td>Use</td><td>Gaming and work</td><td>Gaming and work</td></tr>
+   <tr><td>Performance</td><td>Depends on generation</td><td>Depends on generation</td></tr>
+  </table>
+ </div>
+ <div class="tool">
+  <h3>SSD vs HDD</h3>
+  <table><tr><th>Feature</th><th>SSD</th><th>HDD</th></tr>
+   <tr><td>Speed</td><td>Faster</td><td>Slower</td></tr>
+   <tr><td>Moving parts</td><td>No</td><td>Yes</td></tr>
+   <tr><td>Best for</td><td>OS and applications</td><td>Bulk storage</td></tr>
+  </table>
+ </div>
+ <div class="tool">
+  <h3>RAM Comparison</h3>
+  <table><tr><th>RAM</th><th>Typical use</th></tr>
+   <tr><td>8GB</td><td>Basic tasks</td></tr>
+   <tr><td>16GB</td><td>Everyday use and gaming</td></tr>
+   <tr><td>32GB</td><td>Heavy multitasking</td></tr>
+   <tr><td>64GB+</td><td>Professional workloads</td></tr>
+  </table>
+ </div>
+</section>
+
+<section id="laptops" class="section">
+ <h2>💻 Laptop Knowledge Center</h2>
+ <div class="grid">
+  <div class="card"><h3>Business Laptops</h3><p>Productivity, office work and battery life.</p></div>
+  <div class="card"><h3>Gaming Laptops</h3><p>Dedicated graphics, cooling and FPS.</p></div>
+  <div class="card"><h3>Student Laptops</h3><p>Affordable laptops for learning and coding.</p></div>
+  <div class="card"><h3>Laptop Maintenance</h3><p>Battery care, cleaning and upgrades.</p></div>
+  <div class="card"><h3>Laptop Buying Guide</h3><p>Understand CPU, RAM, SSD, display and GPU.</p></div>
+  <div class="card"><h3>Upgrade Guide</h3><p>Learn about compatible RAM and SSD upgrades.</p></div>
+ </div>
+</section>
+
+<section id="windows" class="section">
+ <h2>🪟 Windows Learning Center</h2>
+ <div class="grid">
+  <div class="card"><h3>Windows Installation</h3><p>Learn how to install Windows.</p><a href="https://www.microsoft.com/software-download/windows11" target="_blank">Official Windows 11</a></div>
+  <div class="card"><h3>Windows Settings</h3><p>Personalization, updates, display and privacy.</p></div>
+  <div class="card"><h3>Task Manager</h3><p>Check CPU, RAM, disk and startup applications.</p></div>
+  <div class="card"><h3>Disk Management</h3><p>Understand partitions and volumes.</p></div>
+  <div class="card"><h3>Windows Security</h3><p>Understand firewall and security updates.</p></div>
+  <div class="card"><h3>Windows Backup</h3><p>Learn backup and restore options.</p></div>
+ </div>
+</section>
+
+<section id="linux" class="section">
+ <h2>🐧 Linux Learning Center</h2>
+ <div class="grid">
+  <div class="card"><h3>Ubuntu</h3><p>Beginner-friendly Linux distribution.</p><a href="https://ubuntu.com/download" target="_blank">Download Ubuntu</a></div>
+  <div class="card"><h3>Linux Mint</h3><p>A familiar desktop Linux experience.</p><a href="https://linuxmint.com/" target="_blank">Official Website</a></div>
+  <div class="card"><h3>Linux Terminal</h3><p>Learn basic terminal commands.</p><button class="btn" onclick="showPage('commands')">Commands</button></div>
+  <div class="card"><h3>Linux File System</h3><p>Understand root, home, etc and var.</p></div>
+  <div class="card"><h3>Linux Permissions</h3><p>Understand users and file permissions.</p></div>
+  <div class="card"><h3>Linux Networking</h3><p>Learn network configuration.</p></div>
+ </div>
+</section>
+
+<section id="coding" class="section">
+ <h2>👨‍💻 Coding Academy</h2>
+ <div class="grid">
+  <div class="card"><h3>HTML</h3><p>Build website structure.</p><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank">Learn HTML</a></div>
+  <div class="card"><h3>CSS</h3><p>Design responsive websites.</p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">Learn CSS</a></div>
+  <div class="card"><h3>JavaScript</h3><p>Create interactive websites.</p><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">Learn JavaScript</a></div>
+  <div class="card"><h3>Python</h3><p>Learn programming and automation.</p><a href="https://www.python.org/about/gettingstarted/" target="_blank">Learn Python</a></div>
+  <div class="card"><h3>PHP & MySQL</h3><p>Build dynamic websites and databases.</p><a href="https://www.php.net/manual/en/" target="_blank">PHP Documentation</a></div>
+  <div class="card"><h3>Java</h3><p>Learn object-oriented programming.</p><a href="https://dev.java/learn/" target="_blank">Learn Java</a></div>
+ </div>
+</section>
+
+<section id="networking" class="section">
+ <h2>🌐 Networking Academy</h2>
+ <div class="grid">
+  <div class="card"><h3>IP Address</h3><p>A numerical address used to identify a device on a network.</p></div>
+  <div class="card"><h3>DNS</h3><p>Translates domain names into IP addresses.</p></div>
+  <div class="card"><h3>Router</h3><p>Connects networks and routes traffic.</p></div>
+  <div class="card"><h3>LAN & WAN</h3><p>Understand local and wide area networks.</p></div>
+  <div class="card"><h3>Ethernet</h3><p>Learn wired network connections.</p></div>
+  <div class="card"><h3>Wi-Fi</h3><p>Understand wireless network security.</p></div>
+ </div>
+</section>
+
+<section id="cyber" class="section">
+ <h2>🔐 Cybersecurity Academy</h2>
+ <div class="grid">
+  <div class="card"><h3>Strong Passwords</h3><p>Use unique passwords and a trusted password manager.</p></div>
+  <div class="card"><h3>Phishing Awareness</h3><p>Identify suspicious messages and websites.</p></div>
+  <div class="card"><h3>Malware</h3><p>Understand viruses and ransomware.</p></div>
+  <div class="card"><h3>Firewall</h3><p>Learn how firewalls filter network traffic.</p></div>
+  <div class="card"><h3>Safe Browsing</h3><p>Use HTTPS, updates and trusted downloads.</p></div>
+  <div class="card"><h3>Backups</h3><p>Keep copies of important files.</p></div>
+ </div>
+</section>
+
+<section id="software" class="section">
+ <h2>📦 Software Center</h2>
+ <div class="grid">
+  <div class="card"><h3>VS Code</h3><p>Code editor.</p><a href="https://code.visualstudio.com/" target="_blank">Official Download</a></div>
+  <div class="card"><h3>VLC Media Player</h3><p>Free media player.</p><a href="https://www.videolan.org/" target="_blank">Official Download</a></div>
+  <div class="card"><h3>7-Zip</h3><p>File compression utility.</p><a href="https://www.7-zip.org/" target="_blank">Official Download</a></div>
+  <div class="card"><h3>LibreOffice</h3><p>Office productivity suite.</p><a href="https://www.libreoffice.org/" target="_blank">Official Download</a></div>
+  <div class="card"><h3>GIMP</h3><p>Image editing software.</p><a href="https://www.gimp.org/" target="_blank">Official Download</a></div>
+  <div class="card"><h3>Blender</h3><p>3D creation and animation.</p><a href="https://www.blender.org/" target="_blank">Official Download</a></div>
+  <div class="card"><h3>OBS Studio</h3><p>Screen recording and streaming.</p><a href="https://obsproject.com/" target="_blank">Official Download</a></div>
+  <div class="card"><h3>Android Studio</h3><p>Android app development.</p><a href="https://developer.android.com/studio" target="_blank">Official Download</a></div>
+ </div>
+</section>
+
+<section id="gaming" class="section">
+ <h2>🎮 Gaming & Performance</h2>
+ <div class="grid">
+  <div class="card"><h3>Gaming PC Builds</h3><p>Build computers for different gaming budgets.</p></div>
+  <div class="card"><h3>FPS Optimization</h3><p>Learn about graphics settings and performance.</p></div>
+  <div class="card"><h3>GPU Benchmarks</h3><p>Understand graphics card performance tests.</p></div>
+  <div class="card"><h3>Game Streaming</h3><p>Learn about recording and streaming.</p></div>
+  <div class="card"><h3>Gaming Monitors</h3><p>Refresh rates and resolutions.</p></div>
+  <div class="card"><h3>Cooling</h3><p>Learn about temperatures and airflow.</p></div>
+ </div>
+</section>
+
+<section id="ai" class="section">
+ <h2>🤖 AI Tools Center</h2>
+ <div class="grid">
+  <div class="card"><h3>ChatGPT</h3><p>AI assistant for learning and coding.</p><a href="https://chatgpt.com/" target="_blank">Open ChatGPT</a></div>
+  <div class="card"><h3>Google Gemini</h3><p>Google AI assistant.</p><a href="https://gemini.google.com/" target="_blank">Open Gemini</a></div>
+  <div class="card"><h3>Claude</h3><p>AI assistant for reasoning and writing.</p><a href="https://claude.ai/" target="_blank">Open Claude</a></div>
+  <div class="card"><h3>Perplexity</h3><p>AI-powered research and search.</p><a href="https://www.perplexity.ai/" target="_blank">Open Perplexity</a></div>
+ </div>
+</section>
+
+<section id="repair" class="section">
+ <h2>🛠️ Computer Troubleshooting</h2>
+ <div class="grid">
+  <div class="card"><h3>PC Running Slowly</h3><p>Check startup apps, storage space, memory usage and updates.</p></div>
+  <div class="card"><h3>Blue Screen</h3><p>Record the stop code and check drivers and hardware.</p></div>
+  <div class="card"><h3>PC Overheating</h3><p>Check ventilation, fans, dust and cooling.</p></div>
+  <div class="card"><h3>No Display</h3><p>Check monitor input, cables and graphics output.</p></div>
+  <div class="card"><h3>No Internet</h3><p>Restart router and check cables and network settings.</p></div>
+  <div class="card"><h3>PC Not Booting</h3><p>Check power, boot device and BIOS settings carefully.</p></div>
+ </div>
+</section>
+
+<section id="dictionary" class="section">
+ <h2>📚 Computer Dictionary</h2>
+ <input id="dictSearch" placeholder="Search a computer term..." oninput="filterDictionary()">
+ <div id="dictionaryList" class="grid" style="margin-top:15px"></div>
+</section>
+
+<section id="tools" class="section">
+ <h2>🧮 Computer Tools</h2>
+ <div class="tool">
+  <h3>Percentage Calculator</h3>
+  <div class="row"><input id="percent" type="number" placeholder="Percentage"><input id="percentNumber" type="number" placeholder="Number"></div>
+  <button class="btn" onclick="percentage()">Calculate</button>
+  <div class="result" id="percentResult"></div>
+ </div>
+ <div class="tool">
+  <h3>Storage Converter</h3>
+  <div class="row"><input type="number" id="storageValue" placeholder="Enter value">
+   <select id="storageUnit">
+    <option value="mbgb">MB to GB</option>
+    <option value="kbgb">KB to GB</option>
+    <option value="gbmb">GB to MB</option>
+    <option value="tbgb">TB to GB</option>
+    <option value="gbtb">GB to TB</option>
+   </select>
+  </div>
+  <button class="btn" onclick="convertStorage()">Convert</button>
+  <div class="result" id="storageResult"></div>
+ </div>
+ <div class="tool">
+  <h3>Password Generator</h3>
+  <div class="row"><input id="passLength" type="number" value="16" min="6" max="64"><button class="btn" onclick="generatePassword()">Generate Password</button></div>
+  <div class="result" id="passwordResult">Your password will appear here.</div>
+ </div>
+ <div class="tool">
+  <h3>Text Case Converter</h3>
+  <textarea id="caseText" rows="3" placeholder="Enter your text"></textarea>
+  <div class="row">
+   <button class="btn secondary" onclick="changeCase('upper')">UPPERCASE</button>
+   <button class="btn secondary" onclick="changeCase('lower')">lowercase</button>
+   <button class="btn secondary" onclick="changeCase('title')">Title Case</button>
+  </div>
+ </div>
+ <div class="tool">
+  <h3>Word & Character Counter</h3>
+  <textarea id="countText" rows="4" placeholder="Write something..." oninput="countWords()"></textarea>
+  <div class="result" id="countResult">Words: 0 | Characters: 0</div>
+ </div>
+ <div class="tool">
+  <h3>Calculator</h3>
+  <input id="calcInput" placeholder="Example: 25*4+10">
+  <button class="btn" style="margin-top:10px" onclick="calculate()">Calculate</button>
+  <div class="result" id="calcResult"></div>
+  <p class="small">Supports basic arithmetic: +, -, *, / and parentheses.</p>
+ </div>
+</section>
+
+<section id="commands" class="section">
+ <h2>⌨️ Computer Commands</h2>
+ <div class="tool">
+  <h3>Windows CMD Commands</h3>
+  <table>
+   <tr><th>Command</th><th>Purpose</th></tr>
+   <tr><td><code>ipconfig</code></td><td>View network configuration</td></tr>
+   <tr><td><code>ipconfig /all</code></td><td>Detailed network information</td></tr>
+   <tr><td><code>ping google.com</code></td><td>Test network connectivity</td></tr>
+   <tr><td><code>systeminfo</code></td><td>View system information</td></tr>
+   <tr><td><code>tasklist</code></td><td>View running processes</td></tr>
+   <tr><td><code>chkdsk</code></td><td>Check disk errors</td></tr>
+   <tr><td><code>sfc /scannow</code></td><td>Check protected system files</td></tr>
+  </table>
+ </div>
+ <div class="tool">
+  <h3>Linux Commands</h3>
+  <table>
+   <tr><th>Command</th><th>Purpose</th></tr>
+   <tr><td><code>pwd</code></td><td>Show current directory</td></tr>
+   <tr><td><code>ls</code></td><td>List files</td></tr>
+   <tr><td><code>cd</code></td><td>Change directory</td></tr>
+   <tr><td><code>mkdir</code></td><td>Create directory</td></tr>
+   <tr><td><code>sudo apt update</code></td><td>Refresh Ubuntu package lists</td></tr>
+   <tr><td><code>df -h</code></td><td>Show disk space</td></tr>
+   <tr><td><code>free -h</code></td><td>Show memory usage</td></tr>
+  </table>
+ </div>
+</section>
+
+<section id="downloads" class="section">
+ <h2>⬇️ Official Download Center</h2>
+ <p>Use official websites for safe downloads.</p>
+ <div class="grid">
+  <div class="card"><h3>Windows 11</h3><a href="https://www.microsoft.com/software-download/windows11" target="_blank">Download</a></div>
+  <div class="card"><h3>Ubuntu</h3><a href="https://ubuntu.com/download" target="_blank">Download</a></div>
+  <div class="card"><h3>Google Chrome</h3><a href="https://www.google.com/chrome/" target="_blank">Download</a></div>
+  <div class="card"><h3>Firefox</h3><a href="https://www.mozilla.org/firefox/" target="_blank">Download</a></div>
+  <div class="card"><h3>Python</h3><a href="https://www.python.org/downloads/" target="_blank">Download</a></div>
+  <div class="card"><h3>Git</h3><a href="https://git-scm.com/downloads" target="_blank">Download</a></div>
+ </div>
+</section>
+
+<section id="contact" class="section">
+ <h2>✉️ Contact Computer Hub</h2>
+ <div class="tool">
+  <p>Send a message (demo: saved only in this browser).</p>
+  <input id="contactName" placeholder="Your name">
+  <input id="contactEmail" placeholder="Your email" style="margin-top:10px">
+  <textarea id="contactMessage" rows="5" placeholder="Your message" style="margin-top:10px"></textarea>
+  <button class="btn" style="margin-top:10px" onclick="saveMessage()">Submit Message</button>
+  <div id="contactResult" class="result"></div>
+ </div>
+</section>
+
+<section id="about" class="section">
+ <h2>About Computer Hub</h2>
+ <div class="tool">
+  <h3>Created by Rudra Pratap Singh Khatana</h3>
+  <p><strong>School:</strong> Saint Mary's Convent School, Dalelpura, Dausa</p>
+  <p>Computer Hub is an educational technology portal covering hardware, software, operating systems, networking, cybersecurity, programming, gaming and computer tools.</p>
+  <p>Learn technology step by step and explore useful resources.</p>
+ </div>
+</section>
+
+<section id="searchResults" class="section">
+ <h2>Search Results</h2>
+ <div id="results" class="grid"></div>
+</section>
+
+<footer>
+ <strong>COMPUTER HUB</strong><br>
+ Created by Rudra Pratap Singh Khatana<br>
+ Saint Mary's Convent School, Dalelpura, Dausa<br>
+ © 2026 Computer Hub | Learn • Explore • Build
+</footer>
+
+</main>
+</div>
+
+<script>
+const pages=[
+ ['hardware','Hardware','🖥️','Learn about CPU, GPU, RAM, storage and other components.'],
+ ['pcbuilder','PC Builder','🔧','Build a PC and estimate its price.'],
+ ['compare','Compare','⚖️','Understand component differences.'],
+ ['laptops','Laptops','💻','Explore laptop types and buying guides.'],
+ ['windows','Windows','🪟','Windows tutorials and guides.'],
+ ['linux','Linux','🐧','Learn Linux and Ubuntu.'],
+ ['coding','Coding','👨‍💻','Learn programming languages.'],
+ ['networking','Networking','🌐','Explore computer networks.'],
+ ['cyber','Cybersecurity','🔐','Learn how to stay safe online.'],
+ ['software','Software','📦','Discover useful software.'],
+ ['gaming','Gaming','🎮','Gaming hardware and optimization.'],
+ ['ai','AI Tools','🤖','Explore AI tools.'],
+ ['repair','Troubleshooting','🛠️','Fix common computer problems.'],
+ ['dictionary','Dictionary','📚','Understand computer terminology.'],
+ ['tools','Computer Tools','🧮','Use helpful computer utilities.'],
+ ['commands','Commands','⌨️','Learn Windows and Linux commands.'],
+ ['downloads','Downloads','⬇️','Find official software downloads.']
+];
+
+const hardware=[
+ ['CPU','🧠','The Central Processing Unit executes instructions and calculations.'],
+ ['GPU','🎮','The Graphics Processing Unit handles graphics and parallel workloads.'],
+ ['RAM','⚡','Random Access Memory temporarily stores data used by programs.'],
+ ['Motherboard','🔌','The main circuit board connects computer components.'],
+ ['SSD','💾','Solid State Drive stores files using flash memory.'],
+ ['HDD','📀','Hard Disk Drive stores data on magnetic disks.'],
+ ['PSU','🔋','Power Supply Unit provides electrical power.'],
+ ['Cooling','❄️','Fans and heatsinks help keep components cool.'],
+ ['Cabinet','🖥️','The computer case holds internal components.'],
+ ['Monitor','🖥️','Displays visual output from the computer.'],
+ ['Keyboard','⌨️','An input device used to type.'],
+ ['Mouse','🖱️','An input device used to control the pointer.'],
+ ['Network Card','🌐','Connects a computer to networks.'],
+ ['BIOS / UEFI','⚙️','Firmware that initializes hardware and starts booting.'],
+ ['CMOS Battery','🔋','Helps maintain firmware settings and the real-time clock.'],
+ ['Sound Card','🎵','Handles audio input and output.']
+];
+
+const dictionary=[
+ ['CPU','Central Processing Unit'],['GPU','Graphics Processing Unit'],
+ ['RAM','Random Access Memory'],['ROM','Read Only Memory'],
+ ['SSD','Solid State Drive'],['HDD','Hard Disk Drive'],
+ ['USB','Universal Serial Bus'],['BIOS','Basic Input/Output System'],
+ ['UEFI','Unified Extensible Firmware Interface'],
+ ['OS','Operating System'],['LAN','Local Area Network'],
+ ['WAN','Wide Area Network'],['IP','Internet Protocol'],
+ ['DNS','Domain Name System'],['HTTP','Hypertext Transfer Protocol'],
+ ['HTTPS','Secure Hypertext Transfer Protocol'],
+ ['HTML','HyperText Markup Language'],['CSS','Cascading Style Sheets'],
+ ['URL','Uniform Resource Locator'],['PSU','Power Supply Unit'],
+ ['FPS','Frames Per Second'],['NVMe','Non-Volatile Memory Express']
+];
+
+function showPage(id,btn){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ const target=document.getElementById(id);
+ if(target)target.classList.add('active');
+ document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function makeCard(icon,title,desc,page){
+ return `<div class="card"><div class="emoji">${icon}</div><h3>${title}</h3><p>${desc}</p><button class="btn secondary" onclick="showPage('${page}')">Explore</button></div>`;
+}
+
+document.getElementById('homeCards').innerHTML=pages.slice(0,12).map(p=>makeCard(p[2],p[1],p[3],p[0])).join('');
+document.getElementById('hardwareCards').innerHTML=hardware.map(h=>`<div class="card"><div class="emoji">${h[1]}</div><h3>${h[0]}</h3><p>${h[2]}</p><span class="tag">Hardware</span></div>`).join('');
+
+function calculatePC(){
+ const ids=['cpu','gpu','ram','storage','board','psu','case','monitor'];
+ const total=ids.reduce((sum,id)=>sum+Number(document.getElementById(id).value),0);
+ document.getElementById('pcResult').innerHTML=`<h3>Estimated Total: ₹${total.toLocaleString('en-IN')}</h3><p>Estimated component cost only. Check compatibility and current prices before purchasing.</p>`;
+}
+
+function percentage(){
+ const p=Number(document.getElementById('percent').value);
+ const n=Number(document.getElementById('percentNumber').value);
+ if(document.getElementById('percent').value===''||document.getElementById('percentNumber').value===''){
+  document.getElementById('percentResult').textContent='Enter both values.';return;
+ }
+ document.getElementById('percentResult').textContent=`${p}% of ${n} = ${p*n/100}`;
+}
+
+function convertStorage(){
+ const v=Number(document.getElementById('storageValue').value);
+ const unit=document.getElementById('storageUnit').value;
+ if(document.getElementById('storageValue').value===''||!Number.isFinite(v)||v<0){
+  document.getElementById('storageResult').textContent='Enter a valid value.';return;
+ }
+ const conversions={
+  mbgb:[v/1024,'GB'],kbgb:[v/(1024*1024),'GB'],
+  gbmb:[v*1024,'MB'],tbgb:[v*1024,'GB'],gbtb:[v/1024,'TB']
+ };
+ const [result,label]=conversions[unit];
+ document.getElementById('storageResult').textContent=`Result: ${result.toFixed(4)} ${label}`;
+}
+
+function generatePassword(){
+ const len=Math.max(6,Math.min(64,Number(document.getElementById('passLength').value)||16));
+ const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=';
+ let out='';
+ if(window.crypto&&crypto.getRandomValues){
+  const bytes=new Uint32Array(len);crypto.getRandomValues(bytes);
+  for(const b of bytes)out+=chars[b%chars.length];
+ }else{
+  for(let i=0;i<len;i++)out+=chars[Math.floor(Math.random()*chars.length)];
+ }
+ document.getElementById('passwordResult').textContent=out;
+}
+
+function changeCase(type){
+ const el=document.getElementById('caseText');
+ if(type==='upper')el.value=el.value.toUpperCase();
+ if(type==='lower')el.value=el.value.toLowerCase();
+ if(type==='title')el.value=el.value.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+}
+
+function countWords(){
+ const t=document.getElementById('countText').value;
+ const words=t.trim()?t.trim().split(/\s+/).length:0;
+ document.getElementById('countResult').textContent=
+ `Words: ${words} | Characters: ${t.length} | Characters without spaces: ${t.replace(/\s/g,'').length}`;
+}
+
+function calculate(){
+ const s=document.getElementById('calcInput').value.replace(/\s/g,'');
+ let i=0;
+ function number(){
+  if(s[i]==='+'){i++;return number();}
+  if(s[i]==='-'){i++;return -number();}
+  if(s[i]==='('){
+   i++;const v=expr();
+   if(s[i]!==')')throw Error('Missing closing parenthesis');
+   i++;return v;
+  }
+  const start=i;
+  while(i<s.length&&/[0-9.]/.test(s[i]))i++;
+  if(start===i)throw Error('Invalid number');
+  const v=Number(s.slice(start,i));
+  if(!Number.isFinite(v))throw Error('Invalid number');
+  return v;
+ }
+ function term(){
+  let v=number();
+  while(s[i]==='*'||s[i]==='/'){
+   const op=s[i++],r=number();
+   if(op==='/'&&r===0)throw Error('Cannot divide by zero');
+   v=op==='*'?v*r:v/r;
+  }
+  return v;
+ }
+ function expr(){
+  let v=term();
+  while(s[i]==='+'||s[i]==='-'){
+   const op=s[i++],r=term();
+   v=op==='+'?v+r:v-r;
+  }
+  return v;
+ }
+ try{
+  if(!s)throw Error('Enter an expression');
+  const result=expr();
+  if(i!==s.length||!Number.isFinite(result))throw Error('Invalid expression');
+  document.getElementById('calcResult').textContent='Result: '+result;
+ }catch(e){
+  document.getElementById('calcResult').textContent='Error: '+e.message;
+ }
+}
+
+function filterDictionary(){
+ const q=document.getElementById('dictSearch').value.toLowerCase();
+ document.getElementById('dictionaryList').innerHTML=dictionary
+ .filter(d=>(d[0]+' '+d[1]).toLowerCase().includes(q))
+ .map(d=>`<div class="card"><h3>${d[0]}</h3><p>${d[1]}</p></div>`).join('')
+ ||'<p>No terms found.</p>';
+}
+filterDictionary();
+
+function searchSite(){
+ const q=document.getElementById('searchInput').value.trim().toLowerCase();
+ const found=pages.filter(p=>(p[1]+' '+p[3]).toLowerCase().includes(q));
+ const hardwareFound=hardware.filter(h=>(h[0]+' '+h[2]).toLowerCase().includes(q));
+ document.getElementById('results').innerHTML=[
+  ...found.map(p=>makeCard(p[2],p[1],p[3],p[0])),
+  ...hardwareFound.map(h=>`<div class="card"><div class="emoji">${h[1]}</div><h3>${h[0]}</h3><p>${h[2]}</p></div>`)
+ ].join('')||'<p>No results found. Try another keyword.</p>';
+ showPage('searchResults');
+}
+
+function saveMessage(){
+ const name=document.getElementById('contactName').value.trim();
+ const email=document.getElementById('contactEmail').value.trim();
+ const msg=document.getElementById('contactMessage').value.trim();
+ if(!name||!email||!msg){
+  document.getElementById('contactResult').textContent='Please fill in all fields.';return;
+ }
+ const messages=JSON.parse(localStorage.getItem('computerHubMessages')||'[]');
+ messages.push({name,email,msg,date:new Date().toISOString()});
+ localStorage.setItem('computerHubMessages',JSON.stringify(messages));
+ document.getElementById('contactResult').textContent='Message saved in this browser only.';
+ document.getElementById('contactName').value='';
+ document.getElementById('contactEmail').value='';
+ document.getElementById('contactMessage').value='';
+}
+
+function toggleTheme(){
+ document.body.classList.toggle('light');
+ localStorage.setItem('computerHubTheme',document.body.classList.contains('light')?'light':'dark');
+}
+if(localStorage.getItem('computerHubTheme')==='light')document.body.classList.add('light');
+</script>
+
+</body>
+</html>
